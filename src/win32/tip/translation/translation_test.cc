@@ -18,6 +18,7 @@
 #include "win32/tip/translation/Json.h"
 #include "win32/tip/translation/TranslationCache.h"
 #include "win32/tip/translation/TranslationConfig.h"
+#include "win32/tip/translation/UiText.h"
 
 namespace {
 
@@ -74,7 +75,11 @@ TEST(TranslationErrorTest, DescribesHttpErrors) {
       403,
       L"{\"error\":{\"code\":403,\"details\":[{\"reason\":\"API_KEY_SERVICE_"
       L"BLOCKED\"}]}}");
-  EXPECT_TRUE(Contains(error, L"許可されていません")) << error;
+  // The messages follow the Windows display language (UiText); CI runs in
+  // English.
+  const wchar_t* blocked =
+      UiText::Pick(L"許可されていません", L"API restrictions");
+  EXPECT_TRUE(Contains(error, blocked)) << error;
 }
 
 TEST(TranslationErrorTest, RetriesOnlyTransientNetworkErrors) {
@@ -89,7 +94,8 @@ TEST(TranslationErrorTest, RetriesOnlyTransientNetworkErrors) {
   EXPECT_FALSE(HttpTranslator::IsTransientNetworkError(ERROR_WINHTTP_TIMEOUT));
   const std::wstring error = HttpTranslator::DescribeNetworkError(
       ERROR_WINHTTP_INVALID_SERVER_RESPONSE);
-  EXPECT_TRUE(Contains(error, L"途中で切れました")) << error;
+  const wchar_t* cut = UiText::Pick(L"途中で切れました", L"server was cut");
+  EXPECT_TRUE(Contains(error, cut)) << error;
   EXPECT_TRUE(Contains(error, L"12152")) << error;
 }
 
