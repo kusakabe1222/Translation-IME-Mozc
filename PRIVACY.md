@@ -33,7 +33,7 @@ contract with it:
 
 | Where | What |
 | --- | --- |
-| `HKEY_CURRENT_USER\Software\TranslationIME` | Settings. API keys are encrypted with AES-256-GCM; that key is wrapped by an RSA key kept in the TPM and encrypted with Windows DPAPI for your user account. Without this computer's TPM the keys cannot be decrypted. |
+| `HKEY_CURRENT_USER\Software\TranslationIME` | Settings. API keys are encrypted with AES-256-GCM; that key is wrapped by an RSA key kept in the TPM and encrypted with Windows DPAPI for your user account. Without this computer's TPM the keys cannot be decrypted. On a computer without a usable TPM, DPAPI alone protects the key. |
 | Memory of the application you type in | Recent translations (up to 100), until the application closes |
 | `%TEMP%\TranslationIME-trace.log` | Only when you turn on the diagnostic trace (`Trace` = 1 in the key above): key codes and decisions, never text |
 
@@ -74,7 +74,7 @@ Translation IME は日本語入力 (IME) です。ほとんどの処理は、ほ
 
 | 場所 | 内容 |
 | --- | --- |
-| `HKEY_CURRENT_USER\Software\TranslationIME` | 設定。API キーは AES-256-GCM で暗号化し、その鍵を TPM の中の RSA 鍵と Windows の DPAPI で保護します。この PC の TPM がなければ復号できません。 |
+| `HKEY_CURRENT_USER\Software\TranslationIME` | 設定。API キーは AES-256-GCM で暗号化し、その鍵を TPM の中の RSA 鍵と Windows の DPAPI で保護します。この PC の TPM がなければ復号できません。使える TPM がない PC では DPAPI だけで保護します。 |
 | 入力しているアプリのメモリ | 直近の翻訳結果 (100 件まで)。アプリを閉じると消えます |
 | `%TEMP%\TranslationIME-trace.log` | 診断用のトレースをオンにしたとき (上のキーの `Trace` = 1) だけ。キーコードと判定のみで、文字は記録しません |
 
