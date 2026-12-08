@@ -108,6 +108,10 @@ TEST_F(VersionRewriterTest, RewriteTestVersion) {
 #ifdef GOOGLE_JAPANESE_INPUT_BUILD
   constexpr absl::string_view kVersionPrefixExpected = "GoogleJapaneseInput-";
   constexpr absl::string_view kVersionPrefixUnexpected = "Mozc-";
+#elif defined(_WIN32)  // GOOGLE_JAPANESE_INPUT_BUILD
+  // Translation IME (base/const.h).
+  constexpr absl::string_view kVersionPrefixExpected = "TranslationIME-";
+  constexpr absl::string_view kVersionPrefixUnexpected = "GoogleJapaneseInput-";
 #else   // GOOGLE_JAPANESE_INPUT_BUILD
   constexpr absl::string_view kVersionPrefixExpected = "Mozc-";
   constexpr absl::string_view kVersionPrefixUnexpected = "GoogleJapaneseInput-";

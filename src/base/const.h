@@ -34,11 +34,15 @@ namespace mozc {
 #ifdef GOOGLE_JAPANESE_INPUT_BUILD
 inline constexpr char kProductNameInEnglish[] = "Google Japanese Input";
 #define kProductPrefix "GoogleJapaneseInput"
-#else  // GOOGLE_JAPANESE_INPUT_BUILD
-// Translation IME: the Mozc fork ships under its own name and identifiers, so
-// that it installs next to an official Mozc build.
+#elif defined(_WIN32)  // GOOGLE_JAPANESE_INPUT_BUILD
+// Translation IME: on Windows the Mozc fork ships under its own name and
+// identifiers, so that it installs next to an official Mozc build. The other
+// platforms stay Mozc.
 inline constexpr char kProductNameInEnglish[] = "Translation IME";
 #define kProductPrefix "TranslationIME"
+#else  // GOOGLE_JAPANESE_INPUT_BUILD
+inline constexpr char kProductNameInEnglish[] = "Mozc";
+#define kProductPrefix "Mozc"
 #endif  // GOOGLE_JAPANESE_INPUT_BUILD
 
 inline constexpr char kVersionRewriterVersionPrefix[] = kProductPrefix "-";

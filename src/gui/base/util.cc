@@ -130,8 +130,10 @@ void GuiUtil::InstallTranslator(absl::string_view resource_name) {
 QString GuiUtil::ProductName() {
 #ifdef GOOGLE_JAPANESE_INPUT_BUILD
   const QString name = QObject::tr("Google Japanese Input");
-#else   // GOOGLE_JAPANESE_INPUT_BUILD
+#elif defined(_WIN32)  // GOOGLE_JAPANESE_INPUT_BUILD
   const QString name = QObject::tr("Translation IME");
+#else   // GOOGLE_JAPANESE_INPUT_BUILD
+  const QString name = QObject::tr("Mozc");
 #endif  // GOOGLE_JAPANESE_INPUT_BUILD
   return name;
 }
